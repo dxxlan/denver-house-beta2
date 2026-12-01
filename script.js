@@ -68,7 +68,7 @@ try{
     try{
       const hist=st.m.filter(x=>x.t).slice(-8).map(x=>({role:x.me?'user':'model',text:x.t}));
       while(hist.length&&hist[0].role!=='user')hist.shift();
-      const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000);
+      const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),25000);
       const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist}),signal:ctl.signal});
       clearTimeout(to);
       if(!r.ok){let d='';try{d=JSON.stringify(await r.json())}catch(e){}throw new Error('Worker said '+r.status+' '+d.slice(0,300))}
