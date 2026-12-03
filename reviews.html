@@ -4,8 +4,51 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ok)document.documentElement.classList.add('show')},2500)</script>
 <link rel="stylesheet" href="style.css"></head><body>
-<header class="nav"><div class="wrap nv"><a class="logo" href="index.html"><span class="lg"><img src="images/logo.png" alt="" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span>Denver House</a><nav id="menu"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="gallery.html">Gallery</a><a href="reviews.html" class=on>Reviews</a><a href="index.html#location">Location</a><a href="index.html#contact">Contact</a></nav><a class="btn sm" href="book.html">Book now</a><button id="burger" aria-label="Menu"><span></span><span></span></button></div></header>
-<header class="top"><div class="wrap"><h1 class="rv">Guest reviews</h1><p class="rv d1">4.8 ★ from 5 reviews</p></div></header>
-<section style="padding-top:30px"><div class="wrap"><div class="rgrid"><div class="rev rv d1"><div class="st">★★★★★</div><p>Been here a few times great experience, really good customer service 😉 would definitely go again.</p><b>Declan Deandre</b><small>11 months ago</small></div><div class="rev rv d2"><div class="st">★★★★★</div><p>The host had a nice mustache, and he provided us with the unlimited wifi while also giving us some exquisite cuisine including duck meat, which was very fresh for some reason. Would definitely stay here again</p><b>Jason Mathew</b><small>8 months ago</small></div><div class="rev rv d3"><div class="st">★★★★★</div><p>They don’t tell you this but his cat is free. You can take it. And no one will stop you. Overall great experience so far although he ain’t got proper grounding on his electronics so any exposed wire can turn you into grilled chicken if you so much as brush against it</p><b>Nathan</b><small>8 months ago</small></div><div class="rev rv d1"><div class="st">★★★★☆</div><p>Great place overall. My personal space was violated several times, but the host seemed very passionate about customer service.</p><b>Bro pro</b><small>8 months ago</small></div><div class="rev rv d2"><div class="st">★★★★★</div><p>Really good experience, landlord is very hands on</p><b>Sukaina Haniffa</b><small>8 months ago</small></div></div></div></section>
+<header class="nav"><div class="wrap nv"><a class="logo" href="index.html"><span class="lg"><img src="images/logo.png" alt="" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span>Denver House</a><nav id="menu"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="gallery.html">Gallery</a><a href="reviews.html" class=on>Reviews</a><a href="gaming.html">Gaming</a><a href="index.html#location">Location</a><a href="index.html#contact">Contact</a></nav><a class="btn sm" href="book.html">Book now</a><button id="burger" aria-label="Menu"><span></span><span></span></button></div></header>
+<header class="top"><div class="wrap"><h1 class="rv">Guest reviews</h1><p class="rv d1" id="rsum">4.8 ★ from 5 reviews</p></div></header>
+<section style="padding-top:30px"><div class="wrap"><div class="fcard rv" style="max-width:none;margin-bottom:28px"><h3>Leave a review</h3>
+<form id="rForm" style="margin-top:16px"><input class="hp" name="_gotcha" tabindex="-1" autocomplete="off">
+<div class="row"><label>Your name<input name="name" required maxlength="40" autocomplete="name"></label>
+<div class="rl">Rating<div class="rate"><input type="radio" name="rating" id="r5" value="5" required><label for="r5" title="5 stars">★</label><input type="radio" name="rating" id="r4" value="4" required><label for="r4" title="4 stars">★</label><input type="radio" name="rating" id="r3" value="3" required><label for="r3" title="3 stars">★</label><input type="radio" name="rating" id="r2" value="2" required><label for="r2" title="2 stars">★</label><input type="radio" name="rating" id="r1" value="1" required><label for="r1" title="1 star">★</label></div></div></div>
+<label>Your review<textarea name="text" rows="4" required minlength="5" maxlength="500"></textarea></label>
+<button class="btn" type="submit" id="rbtn">Post review</button><div class="rnote" id="rnote" role="status"></div></form></div>
+<div class="rgrid" id="rgrid"><div class="rev rv d1"><div class="st">★★★★★</div><p>Been here a few times great experience, really good customer service 😉 would definitely go again.</p><b>Declan Deandre</b><small>11 months ago</small></div><div class="rev rv d2"><div class="st">★★★★★</div><p>The host had a nice mustache, and he provided us with the unlimited wifi while also giving us some exquisite cuisine including duck meat, which was very fresh for some reason. Would definitely stay here again</p><b>Jason Mathew</b><small>8 months ago</small></div><div class="rev rv d3"><div class="st">★★★★★</div><p>They don’t tell you this but his cat is free. You can take it. And no one will stop you. Overall great experience so far although he ain’t got proper grounding on his electronics so any exposed wire can turn you into grilled chicken if you so much as brush against it</p><b>Nathan</b><small>8 months ago</small></div><div class="rev rv d1"><div class="st">★★★★☆</div><p>Great place overall. My personal space was violated several times, but the host seemed very passionate about customer service.</p><b>Bro pro</b><small>8 months ago</small></div><div class="rev rv d2"><div class="st">★★★★★</div><p>Really good experience, landlord is very hands on</p><b>Sukaina Haniffa</b><small>8 months ago</small></div></div></div></section>
 <footer><div class="wrap"><span>© Denver House. All rights reserved.</span><span class="fl"><a href="mailto:davnerextreme@gmail.com">davnerextreme@gmail.com</a><a href="tel:+94715209282">+94 71 520 9282</a><a href="book.html">Book your stay</a></span></div></footer>
-<script src="script.js"></script></body></html>
+<script src="script.js"></script>
+<script>
+(function(){
+const base=(typeof AI_URL==='string'&&AI_URL.indexOf('https://')===0)?AI_URL.replace(/\/$/,'')+'/reviews':null;
+const grid=document.getElementById('rgrid'),form=document.getElementById('rForm'),note=document.getElementById('rnote'),btn=document.getElementById('rbtn'),sum=document.getElementById('rsum');
+const BASE_N=5,BASE_SUM=24; // the five original reviews (average 4.8)
+let list=[],admin='';
+if(location.hash==='#admin')admin=prompt('Admin key')||'';
+const ago=ts=>{const s=(Date.now()-ts)/1000;if(s<90)return 'Just now';const m=s/60;if(m<60)return Math.round(m)+' minutes ago';const h=m/60;if(h<24)return Math.round(h)+' hours ago';const d=h/24;if(d<30)return Math.round(d)+' days ago';return new Date(ts).toLocaleDateString()};
+const card=(r,fresh)=>{const d=document.createElement('div');d.className='rev rv in'+(fresh?' fresh':'');d.dataset.id=r.id;
+  const st=document.createElement('div');st.className='st';st.textContent='★'.repeat(r.rating)+'☆'.repeat(5-r.rating);
+  const p=document.createElement('p');p.textContent=r.text;
+  const b=document.createElement('b');b.textContent=r.name;
+  const sm=document.createElement('small');sm.textContent=ago(r.ts);
+  d.append(st,p,b,sm);
+  if(admin){const x=document.createElement('button');x.className='rdel';x.textContent='Delete';
+    x.onclick=async()=>{if(!confirm('Delete this review?'))return;
+      const res=await fetch(base+'?id='+encodeURIComponent(r.id),{method:'DELETE',headers:{'X-Admin-Key':admin}});
+      if(res.ok){list=list.filter(y=>y.id!==r.id);d.remove();stats()}else alert('Wrong admin key or Worker not updated.')};
+    d.append(x)}
+  return d};
+const stats=()=>{const n=BASE_N+list.length,s=BASE_SUM+list.reduce((a,r)=>a+r.rating,0);sum.textContent=(s/n).toFixed(1)+' ★ from '+n+' reviews'};
+const render=(fresh)=>{grid.querySelectorAll('[data-id]').forEach(e=>e.remove());list.slice().reverse().forEach((r,i,a)=>grid.prepend(card(r,fresh&&i===a.length-1)));stats()};
+if(base)fetch(base).then(r=>r.json()).then(j=>{list=j.reviews||[];render(false)}).catch(()=>{});
+form.addEventListener('submit',async e=>{e.preventDefault();
+  if(form.elements._gotcha.value)return;
+  note.textContent='';
+  if(!base){note.textContent='Reviews are not connected yet.';return}
+  btn.disabled=true;btn.textContent='Posting...';
+  try{const f=form.elements;
+    const res=await fetch(base,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.name.value,rating:f.rating.value,text:f.text.value})});
+    const j=await res.json().catch(()=>({}));
+    if(!res.ok)throw new Error(j.error||'Could not post your review.');
+    list.unshift(j.review);render(true);form.reset();note.textContent='Thanks! Your review is now live.'}
+  catch(err){note.textContent=(err&&err.message)||'Could not post your review.'}
+  btn.disabled=false;btn.textContent='Post review'});
+})();
+</script></body></html>

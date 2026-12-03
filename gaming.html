@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Davner Gaming – Denver House</title>
+<meta name="theme-color" content="#090b13">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ok)document.documentElement.classList.add('show')},2500)</script>
+<link rel="stylesheet" href="style.css"><style>
+.gnote{padding:14px 18px;border-radius:14px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.45);color:#ff8a8a;font-weight:700;animation:shake .45s}
+.gnote:empty{display:none}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+</style>
+</head><body class="gaming">
+<header class="nav"><div class="wrap nv"><a class="logo" href="index.html"><span class="lg"><img src="images/logo.png" alt="" onload="this.parentNode.classList.add('has')" onerror="this.remove()"></span>Denver House</a><nav id="menu"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="gallery.html">Gallery</a><a href="reviews.html">Reviews</a><a href="gaming.html" class=on>Gaming</a><a href="index.html#location">Location</a><a href="index.html#contact">Contact</a></nav><a class="btn sm" href="book.html">Book now</a><button id="burger" aria-label="Menu"><span></span><span></span></button></div></header>
+<header class="ghero"><div class="wrap"><div>
+<span class="online rv"><i></i>Davner is online</span>
+<h1 class="rv d1">Davner <span class="neon">Gaming</span></h1>
+<p class="rv d2">Book a gaming session with Davner. Pick a game, pick your hours, and he won't pull up.</p>
+<div class="rv d3"><a class="btn" href="#book">Book a session</a></div></div>
+<div class="pad rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg></div></div></header>
+<section style="padding-top:30px"><div class="wrap"><div class="gstats">
+<div class="gst rv"><small>Skill level</small><b>Debatable</b></div>
+<div class="gst rv d1"><small>Ping</small><b>100+ ms</b></div>
+<div class="gst rv d2"><small>Snacks</small><b>Not included</b></div></div></div></section>
+<section style="padding-top:20px"><div class="wrap"><div class="eye rv">How it works</div><div class="steps">
+<div class="step rv"><i>01</i><h3>Pick a game</h3><p>Choose from the list in the form below.</p></div>
+<div class="step rv d1"><i>02</i><h3>Choose your hours</h3><p>From 1 hour to 5 or more.</p></div>
+<div class="step rv d2"><i>03</i><h3>Wait for Davner</h3><p>He won't reply.</p></div></div></div></section>
+<section id="book" style="padding-top:20px"><div class="wrap"><div class="eye rv">Book a session</div><h2 class="rv">Request your game.</h2>
+<div class="gform rv"><form id="gForm"><input class="hp" name="_gotcha" tabindex="-1" autocomplete="off">
+<div class="row"><label>Name<input name="name" required maxlength="80" autocomplete="name"></label><label>Email<input type="email" name="email" required></label></div>
+<div class="row"><label>Game<select name="game" required>
+<option value="" disabled selected>Select a game</option>
+<!-- ADD GAMES HERE -->
+<option>Minecraft</option>
+<option>Call of Duty</option>
+<option>Halo MCC</option>
+<option>Repo</option>
+<option>Leathal Company</option>
+<option>Warframe</option>
+<option>Roblox (his fav game)</option>
+<option>GTA V</option>
+<option>Forza Horizon 4/5</option>
+<option>The Crew 2</option>
+<option>Blood Strike</option>
+<option>Farlight 84</option>
+<option>Garry's Mod</option>
+<option>Other</option>
+<!-- END OF GAMES LIST -->
+</select></label>
+<label>How many hours<select name="hours" required><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></label></div>
+<label>Preferred date<input type="date" name="date" required></label>
+<label>Additional comments<textarea name="message" rows="4"></textarea></label>
+<button class="btn" type="submit" id="gbtn">Request session</button><div class="gnote" id="gnote" role="alert"></div></form>
+<div class="gdone" id="gdone"><h3>Session requested</h3><p>Davner will not pull up. Please do not call him.</p></div></div></div></section>
+<footer><div class="wrap"><span>© Denver House. All rights reserved.</span><span class="fl"><a href="mailto:davnerextreme@gmail.com">davnerextreme@gmail.com</a><a href="tel:+94715209282">+94 71 520 9282</a><a href="book.html">Book your stay</a></span></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+// Paste your NEW gaming template ID between the quotes below:
+const GAMING_TEMPLATE_ID="template_hi8vnft";
+const PUBLIC_KEY="JdQ8zdBI_Ipxvpgml",SERVICE_ID="service_ut7wle2";
+emailjs.init({publicKey:PUBLIC_KEY});
+const gform=document.getElementById('gForm'),gbtn=document.getElementById('gbtn');
+const gnote=document.getElementById('gnote'),gdone=document.getElementById('gdone');
+gform.elements.game.addEventListener('change',()=>{gnote.textContent=''});
+gform.addEventListener('submit',async e=>{e.preventDefault();
+if(gform.elements._gotcha.value)return;
+const f=gform.elements,game=f.game.value.trim().toLowerCase();
+gnote.textContent='';void gnote.offsetWidth;
+if(game==='roblox (his fav game)'){gnote.textContent="Session not requested. Go fuck yourself.";return} // blocked: nothing is sent, not even to EmailJS
+gbtn.disabled=true;gbtn.textContent='Sending...';
+try{await emailjs.send(SERVICE_ID,GAMING_TEMPLATE_ID,{name:f.name.value,email:f.email.value,game:f.game.value,hours:f.hours.value,date:f.date.value,message:f.message.value||'(none)'});
+if(game==='warframe'){gdone.querySelector('h3').textContent='Session requested you larper';gdone.querySelector('p').style.display='none'} // sent normally, different message
+gform.style.display='none';gdone.style.display='block'}
+catch(err){gbtn.disabled=false;gbtn.textContent='Request session';alert('Could not send. Check the EmailJS keys in gaming.html.')}});
+</script>
+<script src="script.js"></script></body></html>
